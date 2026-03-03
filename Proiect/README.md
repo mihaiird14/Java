@@ -1,57 +1,29 @@
-ETAPA 2
+# Java Strategy Card Game
 
-Player
-  - insert (cand un player nou isi face cont)  //din clasa Meniu
-  - read (cand un player existent se conecteaza) //din clasa Meniu
-  - update (la finalul jocului, la scor)  //din clasa Joc
-  - delete (user-ul isi sterge contul)  //din clasa Meniu
-    
-Scoreboard //toate din clasa Scoreboard
-  - delete (se sterge scoreboard-ul anterior)
-  - insert (se insereaza datele noi)
-  - read (se afiseaza)
-    
-Runda  // toate din clasa Runda
-  - insert (cand incepe prima runda)
-  - update (cand se schimba tipul rundei)
-  - read (la fiecare runda se afiseaza numele)
-  - delete (la finalul jocului este sters din baza de date)
-    
-Optiuni
-  - insert (cand alege o optiune din meniu)  //din clasa Optiuni
-  - delete (cand isi sterge contul, se sterg si optiunile inregistrate)  //din clasa Meniu
+A complex, desktop-based card game built in Java that challenges players against AI bots. The project emphasizes clean Object-Oriented Programming (OOP) and persistent data management through a SQL database.
 
+## Key Features
+- **User Authentication:** Simple login/register system where new users are automatically registered upon their first login attempt.
+- **AI Opponents:** Every game features 3 automated bots with built-in logic to simulate a real match.
+- **Dynamic Rounds:** Multiple game modes (Whist, Totale, Dame, etc.) implemented through inheritance, each with unique rules and scoring.
+- **Rule Validation:** The system highlights only playable cards for the user to prevent illegal moves.
+- **Persistence:** All player data, match history, and global rankings are stored and updated in real-time.
 
+## Tech Stack
+- **Language:** Java
+- **Architecture:** Object-Oriented Programming (Inheritance, Polymorphism, Encapsulation)
+- **Database:** SQL (via JDBC) for CRUD operations.
 
-OBIECTE FOLOSITE
-  1. Clasa Carte
-  2. Clasa Player
-  3. Clasa PlayerHuman
-  4. Clasa Joc
-  5. Clasa Runda
-  6. Clasa RundaLevate
-  7. Clasa RundaCupe
-  8. Clasa RundaDame
-  9. Clasa RundaPopa
-  10. Clasa RundaTotale
-  11. Clasa RundaWhist
-  12. Clasa Optiuni
-  13. Clasa Meniu
-  14. Clasa ClasamentJoc
-  15. Clasa ScoreBoard
-  16. Clasa Tabla
+## Database Management (CRUD)
+The system performs the following operations during gameplay:
+- **Players:** Create accounts, retrieve profiles, update global scores, and delete user data.
+- **Scoreboard:** Resets and populates rankings at the end of each match.
+- **Rounds:** Tracks the current round state, updates round types dynamically, and clears temporary session data.
+- **Options:** Manages user-specific settings linked to their account.
 
-ACIUNI IN SISTEM
-  1. Userul se poate autentifica. In cazul in care acesta are cont, sistemul ii cere parola. In caz contrar, parola introdusa este folosita pentru a crea un cont nou.
-  2. Userul conectat poate citi din meniu regulamentul jocului
-  3. Userul conectat poate vizualiza din meniu clasamentul jucatorilor in functie de scor
-  4. Pentru fiecare joc,, sistemul creeaza 3 boti care stiu sa joace, pentru a juca alaturi de user
-  5. Pentru fiecare runda, sistemul amesteca cartile si le imparte celor 4 jucatori (player + 3 boti)
-  6. Pentru fiecare runda, sistemul alege aleatoriul primul jucator. După, oridinea este in sensul acelor de ceasornic
-  7. O rundă este alcătuit din 13 „mâini”. Pentru fiecare mână, sistemul desemnează jucătorul de start, ca fiind cel care a luat mâna anterioară.
-  8. Sistemul gestionează automat ordinea în care se joacă fiecare rundă.
-  9. Pentru fiecare mână, sistemul oferă o vizualizare grafică a cărților care se joacă
-  10. Pentru userul autentificat, sistemul ii arată jucătorului numai cărțile pe care le poate juca, pentru a evita greșelile
-  11. După fiecare rundă, sistemul afișează scorurile parțiale pentru fiecare jucător.
-  12. La finalul jocului, este afișat clasamentul final
-  13. In functie de pozitiia obtinuta, scorul general, diferit de cel pe care il are in timpul jocului, este actualizat
+## Class Hierarchy
+- **Core Logic:** `Joc`, `Tabla`, `Meniu`
+- **Entity Management:** `Player` (Base), `PlayerHuman`, `Card`
+- **Inheritance Example:** - `Runda` (Abstract/Base)
+    - ↳ `RundaWhist`, `RundaTotale`, `RundaDame`, etc.
+- **Data Handling:** `ScoreBoard`, `ClasamentJoc`
